@@ -1,9 +1,9 @@
 import { Text } from "@chakra-ui/react";
 
-const Login = () =>{
+const login = () =>{
     return(
         <Text> ログイン </Text>
     );
 };
 
-export default Login
+export default login

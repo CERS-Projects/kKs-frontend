@@ -1,11 +1,15 @@
 import { Heading } from "@chakra-ui/react";
 import { Logo } from "@/components/layout/logo";
-import { Button, VStack, Box } from "@chakra-ui/react";
-import { Link } from "react-router";
-import { paths } from "@/config/paths";
+import { Button, Flex, VStack, Box } from "@chakra-ui/react";
+import { useNavigate } from "react-router";
 
+const welcome = () =>{
 
-const Welcome = () =>{
+  const navigate = useNavigate();
+
+  const handleClick = (query:string) => {
+    navigate(query);
+  };
   
   return(
   <VStack>
@@ -31,17 +35,15 @@ const Welcome = () =>{
     bg='gray.200'
     padding={20}
     >
-    <VStack>
-      <Link to={paths.signup.getHref()}>
-        <Button size='2xl' colorPalette='green'> 新規登録 </Button>
-      </Link>
-      <Link to={paths.login.getHref()}>
-        <Button size='2xl' colorPalette='green'> ログイン </Button>
-      </Link>
-    </VStack>
+    <Flex>
+      <VStack>
+        <Button size='2xl' colorPalette='green' onClick={ () => handleClick("signup") }> 新規登録 </Button>
+        <Button size='2xl'colorPalette='green'onClick={ () => handleClick("login") }> ログイン </Button>
+      </VStack>
+    </Flex>
   </Box>
   </VStack>
     
   );
 }
-export default Welcome;
+export default welcome;
